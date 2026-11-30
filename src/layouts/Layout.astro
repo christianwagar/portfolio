@@ -45,6 +45,7 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
       rel="stylesheet"
     />
     <title>{title}</title>
+    <slot name="head" />
   </head>
   <body>
     <slot />
