@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
 import ListenPlayer from "../../components/ListenPlayer.astro";
+import ImagePlaceholder from "../../components/notes/ImagePlaceholder.astro";
 import { site } from "../../data/site";
 
 export async function getStaticPaths() {
@@ -35,11 +36,15 @@ const backLabel = kind === "tool" ? "Things I've built" : "Field notes";
         <a href={backHref} class="note-back">{backLabel}</a>
 
         {
-          image && (
+          image ? (
             <div class:list={["note-hero", { "note-hero-sketch": kind === "tool" }]}>
               <img src={image} alt={imageAlt ?? title} />
             </div>
-          )
+          ) : kind === "tool" ? (
+            <div class="note-hero note-hero-placeholder">
+              <ImagePlaceholder title={title} />
+            </div>
+          ) : null
         }
 
         <header class="note-header">
@@ -95,6 +100,11 @@ const backLabel = kind === "tool" ? "Things I've built" : "Field notes";
   .note-hero.note-hero-sketch img {
     height: auto;
     object-fit: contain;
+  }
+
+  .note-hero-placeholder {
+    aspect-ratio: 2 / 1;
+    background: var(--bg);
   }
 
   .note-header {

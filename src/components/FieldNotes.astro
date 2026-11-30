@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import ImagePlaceholder from "./notes/ImagePlaceholder.astro";
 
 const notes = (await getCollection("notes"))
   .filter((note) => !note.data.hidden)
@@ -21,14 +22,16 @@ const essays = notes.filter((note) => note.data.kind !== "tool");
           <div class="grid-2 tools-grid">
             {tools.map((note) => (
               <a href={`/notes/${note.id}`} class="note-item">
-                <div class="note-thumb note-thumb-sketch">
+                <div class:list={["note-thumb", { "note-thumb-sketch": Boolean(note.data.image) }]}>
                   {note.data.image ? (
                     <img
                       src={note.data.image}
                       alt={note.data.imageAlt ?? note.data.title}
                       loading="lazy"
                     />
-                  ) : null}
+                  ) : (
+                    <ImagePlaceholder title={note.data.title} />
+                  )}
                 </div>
                 <h3>{note.data.title}</h3>
                 <p class="note-teaser">{note.data.teaser}</p>
