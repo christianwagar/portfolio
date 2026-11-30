@@ -4,11 +4,8 @@ import Nav from "../../components/Nav.astro";
 import Footer from "../../components/Footer.astro";
 
 const repoUrl = "https://github.com/christianwagar/the-tab";
-/**
- * Hosted app URL. Leave this empty until Cloudflare Pages is connected,
- * then set it to that address (for example https://tab.26-w.com).
- */
-const appUrl = "";
+/** Hosted app. The black button uses this and reads "Open the app". */
+const appUrl = "https://the-tab.christianwagar.workers.dev";
 const openHref = appUrl || repoUrl;
 const openLabel = appUrl ? "Open the app" : "Open the project";
 
