@@ -1,0 +1,458 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import Footer from "../../components/Footer.astro";
+import "../../styles/tab.css";
+
+const title = "’26 — The Tab — Christian Wagar";
+const description =
+  "A private yearly recap of your AI usage. Time is the headline. Token maxing is the vanity metric. Your files never leave the browser.";
+---
+
+<Layout title={title} description={description}>
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap"
+  />
+  <div id="tab-landing" class="tab-page">
+    <Nav />
+    <main>
+      <section class="tab-hero">
+        <div class="container">
+          <p class="section-label">’26 — The Tab</p>
+          <h1>Token maxing is the new vanity metric</h1>
+          <p class="tab-lede">
+            The Tab is a free, private yearly recap of how you used AI across the whole stack. It is built to cut through token maxing, the habit of bragging about raw token volume. AI is a tool, not the solution. Time is the headline. Tokens show up only if you dig deeper.
+          </p>
+          <ol class="ask">
+            <li>
+              <span>01</span>
+              <div>
+                <h2>Consumption</h2>
+                <p>How much did I use AI?</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <h2>ROI</h2>
+                <p>What did I get for what I spent?</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <h2>The right model</h2>
+                <p>Did I use the right model for the job?</p>
+              </div>
+            </li>
+            <li>
+              <span>04</span>
+              <div>
+                <h2>Output vs. outcome</h2>
+                <p>Am I producing more without getting more value?</p>
+              </div>
+            </li>
+          </ol>
+          <p class="promise">Your data never leaves your browser. Files are read on this page. Nothing is uploaded, stored, or sent to an analytics tool.</p>
+          <div class="tab-actions">
+            <button type="button" class="tab-go" id="see-example">See an example</button>
+            <a class="cta" href="#make">Make your Tab</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="make" class="section">
+        <div class="container">
+          <p class="section-label">Make your Tab</p>
+          <h2 class="section-title">Drop the export. Keep the file.</h2>
+          <p class="section-intro">
+            One file or a few. A bad file is skipped. The others still count. Hours are modeled from timestamps: messages close together are one sitting, with a floor and a cap. Any savings range is labeled “Modeled, not metered.”
+          </p>
+
+          <div class="guides">
+            <details open>
+              <summary>ChatGPT</summary>
+              <ol>
+                <li>Open ChatGPT settings, then Data controls, then Export data.</li>
+                <li>Confirm, and download the ZIP from the email.</li>
+                <li>Drop the ZIP here, or the conversations.json inside it.</li>
+              </ol>
+              <p>The export is a message tree. The Tab starts at current_node and walks parent links, so a branch you left behind is not counted. It reads create_time, and metadata.model_slug when that field is present. It does not contain tokens or what you paid.</p>
+            </details>
+            <details>
+              <summary>Claude</summary>
+              <ol>
+                <li>Open Claude settings, then Privacy, then Export data.</li>
+                <li>Download the ZIP from the email.</li>
+                <li>Drop the ZIP, or conversations.json.</li>
+              </ol>
+              <p>Each chat has a uuid, a name, created_at, and chat_messages with a sender and timestamps. There is no model field. The Tab does not guess one.</p>
+            </details>
+            <details>
+              <summary>Cursor</summary>
+              <ol>
+                <li>Open the Cursor dashboard usage page and export CSV.</li>
+                <li>Drop the CSV here.</li>
+              </ol>
+              <p>Columns look like Date, User, Kind, Model, Max Mode, token columns, and Cost. A cost of “-” means that request was included in the plan. The Tab will not reprice it. The CSV has no prompt, so those rows count toward hours, model, and printed cost, not toward finished or abandoned.</p>
+            </details>
+            <details>
+              <summary>Claude Code, optional</summary>
+              <ol>
+                <li>On your computer, session logs live in ~/.claude/projects as .jsonl files.</li>
+                <li>Drop a file, or a ZIP of that folder.</li>
+              </ol>
+              <p>The Tab reads timestamps, the session, the model, and token counts when a line includes usage. Cache reads are not added. Project paths are ignored. Cost is usually absent, and it is not invented.</p>
+            </details>
+          </div>
+
+          <div class="drop" id="tab-drop">
+            <p class="drop-title">Drop exports here</p>
+            <p>ZIP, JSON, CSV, or JSONL. They stay on this page.</p>
+            <button type="button" class="tab-go" id="tab-browse">Choose files</button>
+            <input id="tab-files" type="file" multiple accept=".zip,.json,.jsonl,.csv,.txt,application/zip,application/json,text/csv" hidden />
+          </div>
+
+          <fieldset class="plans">
+            <legend>Monthly plan price, optional</legend>
+            <p>Type a price only if you want cost per useful outcome. Included usage is never given a list price. Leave a box blank to skip that tool.</p>
+            <div class="plan-grid">
+              <label>ChatGPT <input data-plan="chatgpt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" /></label>
+              <label>Claude <input data-plan="claude" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" /></label>
+              <label>Cursor <input data-plan="cursor" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" /></label>
+              <label>Claude Code <input data-plan="claude-code" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" /></label>
+            </div>
+          </fieldset>
+
+          <p id="tab-status" class="tab-status" aria-live="polite">No files yet.</p>
+          <ul id="tab-issues" class="tab-issues"></ul>
+          <div class="tab-actions">
+            <button type="button" class="tab-go" id="tab-play" disabled>Play my tab</button>
+            <button type="button" class="text-btn" id="tab-reset">Start over</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section limits">
+        <div class="container">
+          <p class="section-label">What a file can tell you</p>
+          <h2 class="section-title">And what it can't</h2>
+          <div class="limit-grid">
+            <article>
+              <h3>ChatGPT</h3>
+              <p>Can: when you talked, the title, the branch you were on, and the model when model_slug is in the file.</p>
+              <p>Can't: token totals, price, or whether you kept the answer.</p>
+            </article>
+            <article>
+              <h3>Claude</h3>
+              <p>Can: titles, who sent each message, and timestamps.</p>
+              <p>Can't: which model, tokens, or cost. Those fields are not in the export.</p>
+            </article>
+            <article>
+              <h3>Cursor</h3>
+              <p>Can: date, model, token columns, and cost when the cell is a number.</p>
+              <p>Can't: the prompt. A cost of “-” stays unpriced. Rows are not scored as finished or simple.</p>
+            </article>
+            <article>
+              <h3>Claude Code</h3>
+              <p>Can: time, session, model, and tokens when a line includes usage.</p>
+              <p>Can't: usually cost. Local paths are not shown.</p>
+            </article>
+          </div>
+          <p class="limit-foot">
+            Hours are not a stopwatch, and they are not time saved. A one-message chat counts as abandoned, because there was no follow-up. Useful means finished and not a near-duplicate re-ask. The same hour can show up in two products if one tool ran inside another. Categories are keyword guesses on the title and the first thing you typed. The knobs for all of that sit in one config file in the repo.
+          </p>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+  <div id="tab-story" class="tab-story" hidden></div>
+</Layout>
+
+<script>
+  import { bootTab } from "../../lib/tab/ui/boot";
+  bootTab();
+</script>
+
+<style>
+  .tab-hero {
+    padding: 2.75rem 0 2.5rem;
+  }
+
+  .tab-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5.6vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 0.88;
+    margin: 0 0 1.1rem;
+    max-width: 16ch;
+  }
+
+  .tab-lede {
+    max-width: 42rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    margin: 0 0 2.5rem;
+  }
+
+  .ask {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    max-width: 52rem;
+  }
+
+  .ask li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ask li:nth-child(odd) {
+    padding-right: 1.5rem;
+  }
+
+  .ask span {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 0.875rem;
+  }
+
+  .ask h2 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0;
+    line-height: 1;
+  }
+
+  .ask p {
+    margin: 0.35rem 0 0;
+    color: var(--text-muted);
+  }
+
+  .promise {
+    max-width: 42rem;
+    margin: 0 0 1.75rem;
+    padding-top: 0.25rem;
+    font-size: 0.95rem;
+  }
+
+  .tab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+  }
+
+  .tab-go {
+    appearance: none;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: #000;
+    color: #fff;
+    border: 1px solid #000;
+    padding: 0.9rem 1.2rem;
+    cursor: pointer;
+  }
+
+  .tab-go:hover {
+    background: #fff;
+    color: #000;
+  }
+
+  .tab-go:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .tab-go:disabled:hover {
+    background: #000;
+    color: #fff;
+  }
+
+  .tab-page button.cta,
+  .text-btn {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: inherit;
+  }
+
+  .text-btn {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.25rem 0;
+    border-bottom: 1px solid transparent;
+  }
+
+  .text-btn:hover {
+    border-bottom-color: #000;
+  }
+
+  .guides {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 2rem;
+    max-width: 52rem;
+  }
+
+  .guides details {
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 0;
+  }
+
+  .guides summary {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-size: 1.15rem;
+  }
+
+  .guides ol {
+    margin: 0.8rem 0 0.4rem;
+    padding-left: 1.2rem;
+  }
+
+  .guides p,
+  .plans p,
+  .limit-foot {
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+
+  .drop {
+    border: 1px solid #000;
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    max-width: 52rem;
+  }
+
+  .drop.is-over {
+    background: var(--bg-soft);
+  }
+
+  .drop-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+  }
+
+  .drop p {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+  }
+
+  .plans {
+    border: 0;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    max-width: 52rem;
+  }
+
+  .plans legend {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+
+  .plan-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+  }
+
+  .plan-grid input {
+    font: inherit;
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.7rem;
+    width: 100%;
+  }
+
+  .tab-status {
+    min-height: 1.5rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .tab-issues {
+    margin: 0 0 1.25rem;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+  }
+
+  .tab-issues:empty {
+    display: none;
+  }
+
+  .limit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .limit-grid h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+  }
+
+  .limit-grid p {
+    margin: 0 0 0.35rem;
+  }
+
+  .limits {
+    background: var(--bg-soft);
+  }
+
+  @media (max-width: 800px) {
+    .ask,
+    .limit-grid,
+    .plan-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .tab-hero {
+      padding-top: 2.5rem;
+    }
+  }
+</style>
