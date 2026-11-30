@@ -1,0 +1,3 @@
+# Former standalone page. Workers static assets applies this as a real 301.
+/tab /notes/the-tab 301
+/tab/ /notes/the-tab 301

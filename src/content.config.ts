@@ -29,6 +29,8 @@ const notes = defineCollection({
     /** Narration length in minutes, shown in the Listen label. */
     audioMinutes: z.number().optional(),
     order: z.number(),
+    /** tool: something built. note: an essay. Omitted notes stay essays. */
+    kind: z.enum(["tool", "note"]).default("note"),
     hidden: z.boolean().optional().default(false),
   }),
 });

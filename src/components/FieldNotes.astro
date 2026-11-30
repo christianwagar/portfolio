@@ -4,20 +4,49 @@ import { getCollection } from "astro:content";
 const notes = (await getCollection("notes"))
   .filter((note) => !note.data.hidden)
   .sort((a, b) => a.data.order - b.data.order);
+
+const tools = notes.filter((note) => note.data.kind === "tool");
+const essays = notes.filter((note) => note.data.kind !== "tool");
 ---
 
 <section id="notes" class="section notes-section">
   <div class="container">
     <span class="section-label">Field notes</span>
     <h2 class="section-title">What I'm tinkering with</h2>
+
+    {
+      tools.length > 0 && (
+        <div class="notes-group" id="built">
+          <h3 class="notes-group-label">Things I've built</h3>
+          <div class="grid-2 tools-grid">
+            {tools.map((note) => (
+              <a href={`/notes/${note.id}`} class="note-item">
+                <div class="note-thumb note-thumb-sketch">
+                  {note.data.image ? (
+                    <img
+                      src={note.data.image}
+                      alt={note.data.imageAlt ?? note.data.title}
+                      loading="lazy"
+                    />
+                  ) : null}
+                </div>
+                <h3>{note.data.title}</h3>
+                <p class="note-teaser">{note.data.teaser}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      )
+    }
+
     <p class="section-intro">
       I'm quite literally writing many these right now. The tiles below are the half-baked ideas on a whiteboard & my notebook. Bon appétit yall.
     </p>
     <div class="grid-3 notes-grid">
       {
-        notes.map((note) => (
+        essays.map((note) => (
           <a href={`/notes/${note.id}`} class="note-item">
-            <div class:list={["note-thumb", { "note-thumb-sketch": note.id === "account-growth-propensity" }]}>
+            <div class="note-thumb">
               {note.data.image ? (
                 <img
                   src={note.data.image}
@@ -38,6 +67,23 @@ const notes = (await getCollection("notes"))
 <style>
   .notes-section {
     background: var(--bg);
+  }
+
+  .notes-group {
+    margin: 1.75rem 0 3.25rem;
+  }
+
+  #built {
+    scroll-margin-top: 5rem;
+  }
+
+  .notes-group-label {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 1.25rem;
   }
 
   .note-item {

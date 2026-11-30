@@ -6,4 +6,10 @@ import mdx from "@astrojs/mdx";
 export default defineConfig({
   site: "https://26-w.com",
   integrations: [mdx()],
+  redirects: {
+    "/tab": {
+      status: 301,
+      destination: "/notes/the-tab",
+    },
+  },
 });
