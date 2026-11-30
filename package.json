@@ -10,17 +10,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=christian-wagar-portfolio",
-    "astro": "astro",
-    "test": "vitest run"
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.0",
     "@supabase/supabase-js": "^2.117.3",
-    "astro": "^7.1.6",
-    "fflate": "^0.8.3"
+    "astro": "^7.1.6"
   },
   "devDependencies": {
-    "vitest": "^5.1.2",
     "wrangler": "^4.116.0"
   }
 }
