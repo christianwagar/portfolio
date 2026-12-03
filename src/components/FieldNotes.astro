@@ -10,15 +10,14 @@ const tools = notes.filter((note) => note.data.kind === "tool");
 const essays = notes.filter((note) => note.data.kind !== "tool");
 ---
 
-<section id="notes" class="section notes-section">
+<section class="section notes-section">
   <div class="container">
-    <span class="section-label">Field notes</span>
-    <h2 class="section-title">What I'm tinkering with</h2>
-
     {
       tools.length > 0 && (
         <div class="notes-group" id="built">
-          <h3 class="notes-group-label">Things I've built</h3>
+          <span class="section-label">Tools</span>
+          <h2 class="section-title">Tinkerings</h2>
+          <p class="section-intro">Things I've built and put to work.</p>
           <div class="grid-2 tools-grid">
             {tools.map((note) => (
               <a href={`/notes/${note.id}`} class="note-item">
@@ -42,6 +41,9 @@ const essays = notes.filter((note) => note.data.kind !== "tool");
       )
     }
 
+    <div class="notes-group notes-group-essays" id="notes">
+    <span class="section-label">Notes</span>
+    <h2 class="section-title">Field notes</h2>
     <p class="section-intro">
       I'm quite literally writing many these right now. The tiles below are the half-baked ideas on a whiteboard & my notebook. Bon appétit yall.
     </p>
@@ -64,6 +66,7 @@ const essays = notes.filter((note) => note.data.kind !== "tool");
         ))
       }
     </div>
+    </div>
   </div>
 </section>
 
@@ -73,20 +76,17 @@ const essays = notes.filter((note) => note.data.kind !== "tool");
   }
 
   .notes-group {
-    margin: 1.75rem 0 3.25rem;
-  }
-
-  #built {
     scroll-margin-top: 5rem;
   }
 
-  .notes-group-label {
-    font-family: var(--font-display);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin: 0 0 1.25rem;
+  .tools-grid {
+    margin-bottom: 0;
+  }
+
+  .notes-group-essays {
+    margin-top: 5.5rem;
+    padding-top: 5.5rem;
+    border-top: 1px solid var(--border);
   }
 
   .note-item {

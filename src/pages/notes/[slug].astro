@@ -25,7 +25,7 @@ const { title, teaser, status, image, imageAlt, eyebrow, seoTitle, audio, audioM
 const kicker = eyebrow ?? status;
 const pageTitle = seoTitle ?? `${title} — ${site.name}`;
 const backHref = kind === "tool" ? "/#built" : "/#notes";
-const backLabel = kind === "tool" ? "Things I've built" : "Field notes";
+const backLabel = kind === "tool" ? "Tinkerings" : "Field notes";
 ---
 
 <Layout title={pageTitle} description={teaser}>
