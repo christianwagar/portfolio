@@ -8,7 +8,7 @@ import ImagePlaceholder from "../../components/notes/ImagePlaceholder.astro";
 import { site } from "../../data/site";
 
 export async function getStaticPaths() {
-  const notes = (await getCollection("notes")).filter((note) => !note.data.hidden);
+  const notes = (await getCollection("notes")).filter((note) => !note.data.hidden && !note.data.standalone);
   return notes.map((note) => ({
     params: { slug: note.id },
     props: { note },
