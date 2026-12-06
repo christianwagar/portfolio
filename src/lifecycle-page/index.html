@@ -29,8 +29,9 @@
 }
 .lc-badge{display:inline-block;font-family:var(--font-display);letter-spacing:.12em;text-transform:uppercase;font-size:.6rem;font-weight:700;border:1px solid #000;padding:.1rem .35rem;margin-left:.6rem;vertical-align:middle}
 .lc-eyebrow{display:flex;align-items:center;gap:.25rem}
-.lc-sub{color:var(--text-muted);max-width:44rem;margin:.9rem 0 0;font-size:1.0625rem;line-height:1.7}
-.note-header{max-width:48rem;margin-bottom:2.25rem}
+.lc-sub{color:var(--text-muted);max-width:44rem;margin:.45rem 0 0;font-size:1.0625rem;line-height:1.65}
+.note-back{margin-bottom:1.15rem!important}
+.note-header{max-width:48rem;margin-bottom:1.15rem}
 
 /* hand-drawn brush underline (drawn left to right) */
 .brush-ul{position:relative;display:inline-block}
@@ -120,6 +121,7 @@
 .ask h3{font-family:var(--font-display);letter-spacing:.06em;text-transform:uppercase;margin:0;font-size:1.2rem;line-height:1;font-weight:700}
 .ask p{color:var(--text-muted);margin:.35rem 0 0;font-size:.9rem;line-height:1.5}
 .brush-rule{width:100%;margin:3rem 0 2.5rem;line-height:0}
+.lc-sketch + .brush-rule{margin:1.25rem 0 1rem}
 .brush-rule svg{width:100%;height:12px;display:block}
 .lc-note{font-size:.8rem;color:var(--text-muted);margin-top:.75rem}
 .lc-note a{text-decoration:underline;text-underline-offset:.15em}
@@ -162,6 +164,7 @@
 @media (max-width:800px){
   .ask{grid-template-columns:1fr}
   .lc-hint{display:block}
+  .lc-legend span.k-hover{display:none}
   :root{--chip-w:150px}
   .lc-chart{min-width:960px}
   .lc-grid{grid-template-rows:auto 560px auto}
@@ -178,7 +181,7 @@
 /* three layers */
 .lc-layers{scroll-margin-top:84px;max-width:62rem;margin:0 auto;padding:0 0 .5rem}
 .lc-layers h2{font-family:var(--font-display);letter-spacing:.04em;text-transform:uppercase;font-size:1.375rem;margin:0 0 1rem;font-weight:700;line-height:1.2}
-.lc-layers-intro{max-width:65ch;margin:0 0 1.75rem;font-size:1.0625rem;line-height:1.75}
+.lc-layers-intro{max-width:65ch;margin:0 0 1rem;font-size:1.0625rem;line-height:1.7}
 .layer-flow{border:1px solid #000;background:#fff;margin:0 0 1.25rem;padding:.9rem 1rem .4rem}
 .layer-flow svg{display:block;width:100%;height:auto}
 .layer-flow text{font-family:var(--font-display);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
@@ -201,11 +204,11 @@
 
 .lc-days{display:block;font-style:normal;font-weight:600;letter-spacing:.12em;color:var(--text-muted);font-size:.6875rem;margin-top:.3rem}
 .lc-sketch{max-width:62rem;margin:0 auto}
-.lc-sketch h2,.lc-sub-h{font-family:var(--font-display);letter-spacing:.04em;text-transform:uppercase;font-size:1.375rem;margin:0 0 1rem;font-weight:700;line-height:1.2}
-.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-items:start}
+.lc-sketch h2,.lc-sub-h{font-family:var(--font-display);letter-spacing:.04em;text-transform:uppercase;font-size:1.375rem;margin:0 0 .65rem;font-weight:700;line-height:1.2}
+.sk-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
 .sk-grid figure{margin:0}
-.sk-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border:1px solid #000;background:#fff}
-.sk-grid figcaption{font-size:.8125rem;color:var(--text-muted);margin-top:.5rem;line-height:1.5}
+.sk-grid img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:center 8%;border:1px solid #000;background:#fff}
+.sk-grid figcaption{font-size:.8125rem;color:var(--text-muted);margin-top:.35rem;line-height:1.45}
 .lc-sub-h{margin:2.25rem 0 1rem}
 .layer-card dl{margin:0 1.25rem}
 .layer-card dt{font-family:var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);font-size:.6875rem;font-weight:600;margin:.8rem 0 .15rem}
@@ -253,7 +256,7 @@
   <a href="https://www.26-w.com/#notes" class="note-back">Field notes</a>
 
   <header class="note-header">
-    <p class="note-status lc-eyebrow">Scaled Digital Success<span class="lc-badge">In progress</span></p>
+    <p class="note-status lc-eyebrow">Scaled Digital Success</p>
     <h1 class="note-title">Customer Life Cycle</h1>
     <p class="lc-sub">A framework for scaled digital success. Every engagement should move the customer up.</p>
   </header>
@@ -261,8 +264,8 @@
   <section class="lc-sketch" aria-labelledby="sk-h">
     <h2 id="sk-h">From the whiteboard</h2>
     <div class="sk-grid">
-      <figure><img src="sketches/sketch-full-chart.jpg" alt="Hand-drawn chart titled Customer Life Cycle, with Onboarding, Adoption, Value and Growth, and lines for likelihood to grow and likelihood to churn." width="1600" height="1200" loading="lazy"><figcaption>The blank framework.</figcaption></figure>
-      <figure><img src="sketches/sketch-sticky-notes.jpg" alt="The same chart with sticky notes stepping up through Onboarding, Adoption and Value. Growth sits just out of frame on the right." width="1600" height="1200" loading="lazy"><figcaption>Then the touchpoints.</figcaption></figure>
+      <figure><img src="sketches/sketch-full-chart.jpg" alt="Hand-drawn chart titled Customer Life Cycle, with Onboarding, Adoption, Value and Growth, and lines for likelihood to grow and likelihood to churn." width="1600" height="1200" loading="lazy"><figcaption>Four phases, grow and churn lines.</figcaption></figure>
+      <figure><img src="sketches/sketch-sticky-notes.jpg" alt="The same chart with sticky notes stepping up through Onboarding, Adoption and Value. Growth sits just out of frame on the right." width="1600" height="1200" loading="lazy"><figcaption>Touchpoints stepping up the path.</figcaption></figure>
     </div>
   </section>
 
@@ -274,11 +277,10 @@
       <span class="k"><i class="lk-chip"></i>Triggered nudge</span>
       <span class="k"><i class="lk-chip s"></i>Scalable engagement</span>
       <span class="k"><i class="lk-chip r"></i>Churn-risk save</span>
-      <span class="k"><i class="lk-dia"></i>Small mark</span>
       <span class="k"><i class="lk-path"></i>One customer's path</span>
       <span class="k"><i class="lk-proven">Proven</i>I have run this</span>
       <span class="k"><i class="lk-proven concept">Concept</i>My idea, not run yet</span>
-      <span class="k"><i class="lk-play"></i>Hover for a preview</span>
+      <span class="k k-hover"><i class="lk-play"></i>Hover for a preview</span>
     </div>
     <p class="lc-hint">Swipe sideways to explore, tap a touchpoint</p>
     <div class="lc-scroll" tabindex="-1">
@@ -302,71 +304,10 @@
   <div class="brush-rule" role="separator" aria-hidden="true"><svg viewBox="0 0 1200 16" preserveAspectRatio="none" focusable="false"><path fill="#000" d="M2 9.6 C40 6.4 90 5.2 160 5.6 C260 4.4 360 5.8 470 4.9 C590 4.1 700 5.4 820 4.6 C930 4 1030 5.1 1120 5.8 C1160 6.1 1186 6.9 1198 8.2 C1190 9.1 1170 9.6 1130 10.2 C1040 11.3 940 10.6 830 11.6 C720 12.4 610 11.1 500 12.2 C390 13 280 11.8 170 12.6 C100 13 50 12.4 18 11.6 C8 11.2 3 10.6 2 9.6 Z"></path></svg></div>
 
 
-  <div class="lc-body">
-    <h2>How I think about it</h2>
-    <p>This is a framework, not a playbook. I treat every cohort as an experiment: keep what lifts customers toward growth, and drop what does not.</p>
-  </div>
-
-
-
-  <!-- SWAP: tier copy below is from claude-copy.md section 1, verbatim. Edit text in place. -->
+  <!-- SWAP: collapsed tiers; experiment sentence kept. -->
   <section class="lc-layers" aria-labelledby="layers-h">
     <h2 id="layers-h">Three tiers that move a customer up</h2>
-    <p class="lc-layers-intro">Each tier hands the customer to the next, so the staircase keeps climbing.</p>
-    <div class="layer-grid">
-      <article class="layer-card" id="tier-nudge">
-        <div class="vis"><img src="previews/agent-poster.png" alt="" width="640" height="400"></div>
-        <p class="n">Tier 01</p>
-        <h3>60-second nudge</h3>
-        <dl>
-          <dt>What it is</dt><dd>A hands-on clip inside the product. You do the step as you watch.</dd>
-          <dt>When it shows up</dt><dd>Right when it helps: first hour, a stuck step, or a new release.</dd>
-          <dt>What it moves</dt><dd>Time to first real use. One small win, right when you need it.</dd>
-        </dl>
-      </article>
-      <article class="layer-card" id="tier-course">
-        <div class="vis" aria-hidden="true"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice"><rect width="240" height="120" fill="#798ca5" fill-opacity=".22"/><circle cx="96" cy="46" r="18" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M56 120 C58 88 76 76 96 76 C116 76 134 88 136 120 Z" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="150" y="26" width="64" height="48" fill="#fff" stroke="#000" stroke-width="1.5"/><rect x="158" y="36" width="26" height="8" fill="#d5ac50"/><rect x="158" y="50" width="46" height="5" fill="#ccc"/><rect x="158" y="60" width="38" height="5" fill="#ccc"/><rect x="196" y="12" width="30" height="0" fill="#000"/></svg></div>
-        <p class="n">Tier 02</p>
-        <h3>Hour-long build-along course</h3>
-        <dl>
-          <dt>What it is</dt><dd>A course with a person on camera. You build along, at your own pace.</dd>
-          <dt>When it shows up</dt><dd>After a few quick wins, or when a teammate is ready to go deeper.</dd>
-          <dt>What it moves</dt><dd>Habit and confidence, plus a path to certification.</dd>
-        </dl>
-      </article>
-      <article class="layer-card" id="tier-lunch">
-        <div class="vis"><img src="previews/webinar-poster.png" alt="" width="640" height="400"></div>
-        <p class="n">Tier 03</p>
-        <h3>20-minute lunch-and-learn</h3>
-        <dl>
-          <dt>What it is</dt><dd>A relaxed talk with time for questions, from customers and our team.</dd>
-          <dt>When it shows up</dt><dd>On a regular rhythm, and around big releases.</dd>
-          <dt>What it moves</dt><dd>New ideas, a next use case, and champions who start to emerge.</dd>
-        </dl>
-      </article>
-    </div>
-
-    <h3 class="lc-sub-h">Which tier leads in each phase</h3>
-    <div class="pmap" role="list">
-      <div class="pcol" role="listitem"><h4><small>Days 0 to 30</small>Onboarding</h4>
-        <div class="prow lead"><span class="who">Nudge <b class="lead-tag">Lead</b></span>Hour-one quick starts and progress nudges.</div>
-        <div class="prow"><span class="who">Course</span>Offered once the first win lands.</div>
-        <div class="prow"><span class="who">Lunch-and-learn</span>Not yet.</div></div>
-      <div class="pcol" role="listitem"><h4><small>Days 30 to 120</small>Adoption</h4>
-        <div class="prow"><span class="who">Nudge</span>&ldquo;We noticed you did X&rdquo; next steps.</div>
-        <div class="prow lead"><span class="who">Course <b class="lead-tag">Lead</b></span>A build-along that turns a first win into a habit.</div>
-        <div class="prow"><span class="who">Lunch-and-learn</span>Show and shares, office hours.</div></div>
-      <div class="pcol" role="listitem"><h4><small>Days 120 to 270</small>Value</h4>
-        <div class="prow"><span class="who">Nudge</span>Prompts toward features tied to outcomes.</div>
-        <div class="prow"><span class="who">Course</span>Certification track.</div>
-        <div class="prow lead"><span class="who">Lunch-and-learn <b class="lead-tag">Lead</b></span>Customer value showcases.</div></div>
-      <div class="pcol" role="listitem"><h4><small>Days 270 to 365</small>Growth</h4>
-        <div class="prow"><span class="who">Nudge</span>New release walk-throughs.</div>
-        <div class="prow"><span class="who">Course</span>Advanced builds for power users.</div>
-        <div class="prow lead"><span class="who">Lunch-and-learn <b class="lead-tag">Lead</b></span>Skills challenges and a &ldquo;solve it with X tokens&rdquo; Grand Prix.</div></div>
-    </div>
-
-    <h3 class="lc-sub-h">How a customer moves between tiers</h3>
+    <p class="lc-layers-intro">This is a framework, not a playbook. I treat every cohort as an experiment: keep what lifts customers toward growth, and drop what does not.</p>
     <div class="loop">
       <svg viewBox="0 0 900 168" role="img" aria-label="A loop: nudge leads to course, course leads to lunch-and-learn, and lunch-and-learn feeds back into new nudges.">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="#000"/></marker></defs>
@@ -381,12 +322,6 @@
         <text x="450" y="158" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="#3f7d4e">NEW USE CASES AND EACH RELEASE RESTART THE LOOP</text>
       </svg>
     </div>
-    <ul class="loop-list">
-      <li>Finish a nudge sequence, and the course invite unlocks.</li>
-      <li>Finish a course, and the lunch-and-learn invite and certification unlock.</li>
-      <li>Lunch-and-learns surface new use cases, which feed new nudges and courses.</li>
-      <li>Each new release restarts the loop with a nudge.</li>
-    </ul>
   </section>
 
   <div class="brush-rule" role="separator" aria-hidden="true"><svg viewBox="0 0 1200 16" preserveAspectRatio="none" focusable="false"><path fill="#000" d="M2 9.6 C40 6.4 90 5.2 160 5.6 C260 4.4 360 5.8 470 4.9 C590 4.1 700 5.4 820 4.6 C930 4 1030 5.1 1120 5.8 C1160 6.1 1186 6.9 1198 8.2 C1190 9.1 1170 9.6 1130 10.2 C1040 11.3 940 10.6 830 11.6 C720 12.4 610 11.1 500 12.2 C390 13 280 11.8 170 12.6 C100 13 50 12.4 18 11.6 C8 11.2 3 10.6 2 9.6 Z"></path></svg></div>
@@ -448,7 +383,7 @@
      ax = where it sits on the path (days axis, 0-100). cx/cy = chip centre (% of plot). */
   var items=[
    {id:'lift',k:'t',title:'Lift-Off Experience',sub:'Digital onboarding program',ax:7,cx:9,cy:null,dy:-3,gif:'liftoff',phase:'Onboarding',proven:true,
-    leadLabel:'What I did',lead:'I built Lift-Off Experience, the digital onboarding program at Alteryx. Customers who went through it saw 12% higher product activation, plus stronger renewal rates.',
+    leadLabel:'What I did',lead:'I built Lift-Off Experience, the digital onboarding program at Alteryx. Customers who went through it saw 12% higher product activation.',
     what:'A digital onboarding program that takes new customers to a first win.',
     trigger:'A new customer signs up.',
     signal:'Early activation.',
@@ -465,32 +400,20 @@
     trigger:'Day one, or a feature not yet tried.',
     signal:'Breadth of early use.',
     lift:'Small tips make the next step feel easy.'},
-   {id:'forecast',k:'s',title:'Forecast-triggered onboarding',sub:'Gainsight automation',ax:4,cx:10,cy:90,gif:'forecast',phase:'Onboarding',proven:true,
-    leadLabel:'What I did',lead:'I built Gainsight automation that turned enterprise license agreement deal forecasts into onboarding triggers. The team was notified when deals were within two weeks of closing.',
+   {id:'forecast',k:'s',title:'Forecast-triggered onboarding',sub:'A shared play with Sales',ax:4,cx:10,cy:90,gif:'forecast',phase:'Onboarding',proven:true,
+    leadLabel:'What I did',lead:'A shared play with Sales. Deal forecasts triggered onboarding when a close was within two weeks. I built this in Gainsight so the team could start before day 0.',
     what:'Onboarding starts before the deal closes.',
     trigger:'A forecast deal is within two weeks of closing.',
     signal:'Time to first value.',
     lift:'The customer lands on day 0 with a plan already moving.'},
-   {id:'tour',k:'m',title:'Welcome email and tour',sub:'',ax:30,cx:30,cy:72,gif:'onboarding',phase:'Onboarding',
-    what:'A welcome email that opens a guided tour.',
-    trigger:'Signup.',
-    signal:'Tour completion.',
-    lift:'The first session has a clear path.'},
-   {id:'course',k:'s',title:'Featured by Google',sub:'On camera, three AI courses',ax:41,cx:47,cy:47,gif:'course',phase:'Adoption',proven:true,
-    leadLabel:'What I did',lead:'Google and Coursera feature my photo on three of their AI courses. I completed Google Prompting Essentials in October 2024.',
-    links:[{href:'https://www.coursera.org/specializations/prompting-essentials-google',text:'Google Prompting Essentials'},{href:'https://www.coursera.org/specializations/ai-essentials-google',text:'Google AI Essentials'},{href:'https://www.coursera.org/learn/google-start-writing-prompts-like-a-pro',text:'Start Writing Prompts like a Pro'}],
-    what:'A course with a person on camera. You build along.',
-    trigger:'After a few quick wins.',
-    signal:'Skill and breadth of usage.',
-    lift:'Habit, confidence, and a path to certification.'},
-   {id:'save',k:'r',title:'Inactive server save',sub:'Success Plans talk',ax:44,cx:49,cy:69,gif:'successplans',phase:'Adoption',proven:true,
-    leadLabel:'What I did',lead:'My Gainsight Pulse talk, The Evolution of Success Plans at Alteryx. We targeted inactive servers (about $80K each), used usage data to activate them, and turned the learnings into automated programs.',
+   {id:'save',k:'r',title:'Inactive server save',sub:'About $80K each, a risk flag',ax:44,cx:49,cy:69,gif:'successplans',phase:'Adoption',proven:true,
+    leadLabel:'What I did',lead:'My Gainsight Pulse talk, The Evolution of Success Plans at Alteryx. We flagged inactive servers as a churn risk (about $80K each), used usage data to activate them, and turned the learnings into automated programs.',
     links:[{href:'https://pulselibrary.gainsight.com/video/the-evolution-of-success-plans-at-alteryx-from-human-to-machine-to-cyborg/',text:'Watch the talk'}],
     what:'Pulls idle, paid-for servers back into use.',
     trigger:'A server goes quiet.',
     signal:'Reactivation, and a lower churn risk.',
     lift:'Idle shelfware becomes active use.'},
-   {id:'value',k:'t',title:'Onboarded, seeing value',sub:'Using 75% of the tool',ax:52,cx:51,cy:null,dy:-8,phase:'Adoption',
+   {id:'value',k:'t',title:'Onboarded, seeing value',sub:'A framework example',ax:52,cx:51,cy:null,dy:-8,phase:'Adoption',
     what:'A milestone: onboarded, using most of the product, and able to name the value.',
     trigger:'Onboarding complete, plus a breadth-of-use threshold.',
     signal:'Breadth of adoption and stated value.',
@@ -502,14 +425,14 @@
     trigger:'Year end, or any milestone.',
     signal:'Perceived value.',
     lift:'Seeing the value makes it real.'},
-   {id:'agps',k:'s',title:'A-GPS',sub:'Human or programmatic?',ax:74,cx:70,cy:64,gif:'agps',phase:'Value',proven:true,
-    leadLabel:'What I did',lead:'A scoring framework I built to decide human versus programmatic coverage, including propensity models across 6,000+ accounts at Alteryx.',
+   {id:'agps',k:'s',title:'A-GPS',sub:'Risk and growth flags',ax:74,cx:70,cy:64,gif:'agps',phase:'Value',proven:true,
+    leadLabel:'What I did',lead:'Risk and growth flags that decide human versus programmatic coverage. I built this scoring framework, including propensity models, across 6,000+ accounts at Alteryx.',
     links:[{href:'https://www.26-w.com/notes/account-growth-propensity/',text:'Read A-GPS'}],
     what:'Scores accounts so each gets the right level of touch.',
     trigger:'A score crosses a line.',
     signal:'Likelihood to grow and to churn.',
     lift:'People go where they matter, and programs cover the rest.'},
-   {id:'gp',k:'s',title:'Grand Prix at Inspire',sub:'Co-hosted live challenge',ax:90,cx:89,cy:31,gif:'challenge',phase:'Growth',proven:true,
+   {id:'gp',k:'s',title:'Grand Prix at Inspire',sub:'Competitive building within a token budget',ax:90,cx:89,cy:31,gif:'challenge',phase:'Growth',proven:true,
     leadLabel:'What I did',lead:'I co-hosted Alteryx Grand Prix at Inspire, presenting to 350+ customers.',
     what:'Gamified, competitive building and problem solving, live.',
     trigger:'A seasonal event, with a direct invite to engaged customers.',
@@ -523,8 +446,6 @@
    agent:{src:'previews/agent.gif',poster:'previews/agent-poster.png',cap:'Preview: a lesson in six short steps',alt:'Animated preview of an interactive lesson. The learner drags an Agent block onto the canvas, reads a short concept card, sets a goal, picks tools, hits Run and sees a success card.'},
    trick1:{src:'previews/trick1.gif',poster:'previews/trick1-poster.png',cap:'Preview: a 30-second key tip',alt:'Animated preview. A title card for Quick trick number 1, then three short steps showing why to ask first and then build, ending on a card that says the next trick arrives Thursday.'},
    forecast:{src:'previews/forecast.gif',poster:'previews/forecast-poster.png',cap:'Preview: a deal forecast triggers onboarding',alt:'Animated preview. A deal forecast shows one deal closing in two weeks, an automation fires, the team gets a heads-up, and an onboarding plan opens before day 0.'},
-   onboarding:{src:'previews/onboarding.gif',poster:'previews/onboarding-poster.png',cap:'Preview: welcome email, then a guided tour',alt:'Animated preview. A welcome email arrives, the customer clicks Start your tour, and the product walks them through three steps ending on a You are set up screen.'},
-   course:{src:'previews/course.gif',poster:'previews/course-poster.png',cap:'Preview: a person on camera in three courses',alt:'Animated preview. Three course tiles appear one at a time, each with a person on camera, ending on a card that says three AI courses, on camera.'},
    successplans:{src:'previews/successplans.gif',poster:'previews/successplans-poster.png',cap:'Preview: an idle server flagged, then back in use',alt:'Animated preview. A list of servers shows one idle and paid for, an outreach message goes out, its usage line climbs, and the learning becomes an automated program.'},
    tab:{src:'previews/tab.gif',poster:'previews/tab-poster.png',cap:'Preview: raw usage becomes a recap with context',alt:'Animated preview. A plain usage line gains labels, becomes a recap card with Time as the headline, and ends on a note that the data stays in the browser.'},
    agps:{src:'previews/agps.gif',poster:'previews/agps-poster.png',cap:'Preview: accounts sorted into human and programmatic',alt:'Animated preview. Twelve accounts get a score, then sort into a Human lane and a Programmatic lane, ending on a card that says the right touch for every account.'},
