@@ -16,7 +16,7 @@ import type { Connect } from "vite";
 export const lifecyclePageDir = path.resolve(process.cwd(), "src/lifecycle-page");
 
 const PAGE_PATH = "/notes/lifecycle";
-const ASSET_DIRS = ["previews", "sketches", "thumbs"] as const;
+const ASSET_DIRS = ["previews", "sketches", "thumbs", "stages"] as const;
 
 const MIME: Record<string, string> = {
   ".gif": "image/gif",
@@ -54,7 +54,7 @@ export function prepareLifecycleHtml(html: string): string {
 
 function serveLifecycleAsset(req: Connect.IncomingMessage, res: ServerResponse, next: Connect.NextFunction) {
   const url = (req.url ?? "").split("?")[0] ?? "";
-  const match = url.match(/^\/notes\/lifecycle\/(previews|sketches|thumbs)\/([^?#]+)$/);
+  const match = url.match(/^\/notes\/lifecycle\/(previews|sketches|thumbs|stages)\/([^?#]+)$/);
   if (!match) return next();
 
   const dir = match[1];
