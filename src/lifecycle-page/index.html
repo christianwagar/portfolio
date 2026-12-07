@@ -249,6 +249,13 @@
 .p-links{display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-top:.6rem}
 .p-links:empty{display:none}
 .p-links .cta{margin:0;font-size:.8rem}
+.lc-proof .proof-links{display:grid;grid-template-columns:repeat(6,104px);gap:1rem 1.25rem;align-items:start}
+.proof-links .cta{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;margin:0;line-height:1.25;white-space:normal}
+.proof-links .cta::before,.proof-links .cta::after{content:none!important}
+.proof-links .thumb{width:104px;height:104px;object-fit:cover;border:1px solid #000;display:block;transition:transform .15s}
+.proof-links .cta:hover .thumb{transform:translateY(-2px)}
+@media (max-width:760px){.lc-proof .proof-links{grid-template-columns:repeat(3,1fr)}.proof-links .thumb{width:100%;height:auto;aspect-ratio:1}}
+
 .proof-links{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 </style>
 </head>
@@ -360,12 +367,12 @@
     <h2 id="proof-h">The work behind the chart</h2>
     <p class="lc-proof-intro">At Alteryx I led 5 Digital CSMs over 850+ accounts, and Scaled CS Americas with 450+ accounts.</p>
     <p class="proof-links">
-      <a class="cta" href="https://pulselibrary.gainsight.com/video/the-evolution-of-success-plans-at-alteryx-from-human-to-machine-to-cyborg/" target="_blank" rel="noopener noreferrer">Watch the talk</a>
-      <a class="cta" href="https://www.26-w.com/notes/account-growth-propensity/">Read A-GPS</a>
-      <a class="cta" href="https://www.26-w.com/notes/the-tab/">Open The Tab</a>
-      <a class="cta" href="https://www.coursera.org/specializations/prompting-essentials-google" target="_blank" rel="noopener noreferrer">Prompting Essentials</a>
-      <a class="cta" href="https://www.coursera.org/specializations/ai-essentials-google" target="_blank" rel="noopener noreferrer">AI Essentials</a>
-      <a class="cta" href="https://www.coursera.org/learn/google-start-writing-prompts-like-a-pro" target="_blank" rel="noopener noreferrer">Start Writing Prompts like a Pro</a>
+      <a class="cta" href="https://pulselibrary.gainsight.com/video/the-evolution-of-success-plans-at-alteryx-from-human-to-machine-to-cyborg/" target="_blank" rel="noopener noreferrer"><img class="thumb" src="thumbs/talk.jpg" alt="" width="64" height="64" loading="lazy"><span>Watch the talk</span></a>
+      <a class="cta" href="https://www.26-w.com/notes/account-growth-propensity/"><img class="thumb" src="thumbs/agps.jpg" alt="" width="64" height="64" loading="lazy"><span>Read A-GPS</span></a>
+      <a class="cta" href="https://www.26-w.com/notes/the-tab/"><img class="thumb" src="thumbs/tab.jpg" alt="" width="64" height="64" loading="lazy"><span>Open The Tab</span></a>
+      <a class="cta" href="https://www.coursera.org/specializations/prompting-essentials-google" target="_blank" rel="noopener noreferrer"><img class="thumb" src="thumbs/prompting.jpg" alt="" width="64" height="64" loading="lazy"><span>Prompting Essentials</span></a>
+      <a class="cta" href="https://www.coursera.org/specializations/ai-essentials-google" target="_blank" rel="noopener noreferrer"><img class="thumb" src="thumbs/ai-essentials.jpg" alt="" width="64" height="64" loading="lazy"><span>AI Essentials</span></a>
+      <a class="cta" href="https://www.coursera.org/learn/google-start-writing-prompts-like-a-pro" target="_blank" rel="noopener noreferrer"><img class="thumb" src="thumbs/writing-prompts.jpg" alt="" width="64" height="64" loading="lazy"><span>Start Writing Prompts like a Pro</span></a>
     </p>
   </section>
 
